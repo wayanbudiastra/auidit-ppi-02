@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Master\Apd_detail;
+use App\Models\Master\Audit_apd;
 use App\Models\Master\Hand_hygiene;
 use App\Models\Master\Hand_hygiene_detail;
 use App\Models\Master\Periode;
@@ -12,6 +13,153 @@ function opportunity($id)
     $data = Hand_hygiene_detail::where('hand_hygiene_id', $id)->max('opportunity');
     //$opp = $data->;
     return $data;
+}
+
+function tgl_indo($tgl)
+{
+    if ($tgl == '') {
+        return 'Sekarang';
+    }
+    $date = date('Y-m-d', strtotime($tgl));
+
+    $tgl = substr($date, 8, 2);
+    $bln = substr($date, 5, 2);
+    $thn = substr($date, 0, 4);
+
+    switch ($bln) {
+        case 1: {
+                $bln = 'Januari';
+            }
+            break;
+        case 2: {
+                $bln = 'Februari';
+            }
+            break;
+        case 3: {
+                $bln = 'Maret';
+            }
+            break;
+        case 4: {
+                $bln = 'April';
+            }
+            break;
+        case 5: {
+                $bln = 'Mei';
+            }
+            break;
+        case 6: {
+                $bln = "Juni";
+            }
+            break;
+        case 7: {
+                $bln = 'Juli';
+            }
+            break;
+        case 8: {
+                $bln = 'Agustus';
+            }
+            break;
+        case 9: {
+                $bln = 'September';
+            }
+            break;
+        case 10: {
+                $bln = 'Oktober';
+            }
+            break;
+        case 11: {
+                $bln = 'November';
+            }
+            break;
+        case 12: {
+                $bln = 'Desember';
+            }
+            break;
+        default: {
+                $bln = 'UnKnown';
+            }
+            break;
+    }
+    $hari = date('N', strtotime($date));
+    switch ($hari) {
+        case 0: {
+                $hari = 'Minggu';
+            }
+            break;
+        case 1: {
+                $hari = 'Senin';
+            }
+            break;
+        case 2: {
+                $hari = 'Selasa';
+            }
+            break;
+        case 3: {
+                $hari = 'Rabu';
+            }
+            break;
+        case 4: {
+                $hari = 'Kamis';
+            }
+            break;
+        case 5: {
+                $hari = "Jum'at";
+            }
+            break;
+        case 6: {
+                $hari = 'Sabtu';
+            }
+            break;
+        default: {
+                $hari = 'UnKnown';
+            }
+            break;
+    }
+    //  $tanggalIndonesia = "Hari ".$hari.", Tanggal ".$tgl . " " . $bln . " " . $thn;
+    $tanggalIndonesia = $tgl . " " . $bln . " " . $thn;
+    return $tanggalIndonesia;
+}
+
+function rekap_apd($id)
+{
+    $data = Audit_apd::find($id);
+    $total = 0;
+    if ($data) {
+        if ($data->indikator_1 == "Y" or $data->indikator_1 == "NA") {
+            $total = $total + 1;
+        }
+        if ($data->indikator_2 == "Y" or $data->indikator_2 == "NA") {
+            $total = $total + 1;
+        }
+        if ($data->indikator_3 == "Y" or $data->indikator_3 == "NA") {
+            $total = $total + 1;
+        }
+        if ($data->indikator_4 == "Y" or $data->indikator_4 == "NA") {
+            $total = $total + 1;
+        }
+        if ($data->indikator_5 == "Y" or $data->indikator_5 == "NA") {
+            $total = $total + 1;
+        }
+        if ($data->indikator_6 == "Y" or $data->indikator_6 == "NA") {
+            $total = $total + 1;
+        }
+        if ($data->indikator_7 == "Y" or $data->indikator_7 == "NA") {
+            $total = $total + 1;
+        }
+        if ($data->indikator_8 == "Y" or $data->indikator_8 == "NA") {
+            $total = $total + 1;
+        }
+        if ($data->indikator_9 == "Y" or $data->indikator_9 == "NA") {
+            $total = $total + 1;
+        }
+        if ($data->indikator_10 == "Y" or $data->indikator_10 == "NA") {
+            $total = $total + 1;
+        }
+        if ($data->indikator_11 == "Y" or $data->indikator_11 == "NA") {
+            $total = $total + 1;
+        }
+    }
+    return $total;
 }
 
 function rekap_hasil_ya($result)

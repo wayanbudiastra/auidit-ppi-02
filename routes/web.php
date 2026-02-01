@@ -45,9 +45,11 @@ Route::controller(HandHygieneController::class)->group(function () {
 Route::controller(ApdController::class)->group(function () {
     Route::get('apd', 'mulai')->name('apd');
     Route::post('apd', 'simpan_satu')->name('apd.store');
+    Route::post('apd-simpan', 'simpan_data')->name('apd.simpan');
     Route::post('apd-lanjut', 'lanjut')->name('apd.lanjut');
     Route::post('apd-posting', 'posting')->name('apd.posting');
     Route::get('apd-list', 'list')->name('apd.list');
+    Route::get('apd-tambah', 'tambah')->name('apd.tambah');
     Route::get('apd-lanjut/{id?}', 'lanjut_input')->name('apd.lanjut.input');
     Route::get('apd-detail/{id?}', 'detail')->name('apd.lanjut.detail');
 });
